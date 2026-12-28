@@ -26,8 +26,10 @@ connections: dict[str, dict[str, Any]] = {}
 
 
 def authorize(authorization: str | None = Header(default=None)) -> None:
+    # Database credentials are supplied per connection; the API itself is public.
+    # Deploy behind network access controls before exposing it to untrusted users.
     if not settings.api_key:
-        raise HTTPException(status_code=503, detail="Configure API_KEY no arquivo .env antes de iniciar a API.")
+        return
     if authorization != f"Bearer {settings.api_key}":
         raise HTTPException(status_code=401, detail="Chave de API inválida.")
 

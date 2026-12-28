@@ -7,14 +7,12 @@ API local para explorar e administrar bancos SQLite, MySQL/MariaDB e PostgreSQL.
 Requer Python 3.10 ou superior.
 
 ```sh
-cd backend
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
 ```
 
-Edite `.env` e defina `API_KEY` com uma chave aleatória longa. Inicie com `./run.sh` ou `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`. A documentação interativa fica em `http://127.0.0.1:8000/docs`; configure nela o cabeçalho `Authorization: Bearer SUA_API_KEY`.
+Defina `API_KEY` no ambiente com uma chave aleatória longa. Inicie localmente com `uvicorn main:app --reload --host 127.0.0.1 --port 8000`. O `Procfile` define o comando usado por plataformas que reconhecem esse formato; o módulo `main.py` e `requirements.txt` estão na raiz do repositório. A documentação interativa fica em `http://127.0.0.1:8000/docs`; configure nela o cabeçalho `Authorization: Bearer SUA_API_KEY`.
 
 O padrão escuta somente em `127.0.0.1`, e CORS permite as origens locais Vite. Para usar outro endereço de interface, inclua-o em `FRONTEND_ORIGINS`. Não exponha esta API publicamente sem autenticação de usuário, TLS e controles de rede apropriados.
 
